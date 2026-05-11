@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Character Counter</title>
+</head>
+<body>
+
+<textarea id="text" maxlength="100" placeholder="Write here"></textarea>
+<p id="counter">0 / 100</p>
+
+<script>
+let text = document.getElementById("text");
+let counter = document.getElementById("counter");
+
+text.addEventListener("input", function() {
+    let length = text.value.length;
+    counter.innerText = length + " / 100";
+
+    if(length === 100){
+        counter.style.color = "red";
+    } else {
+        counter.style.color = "black";
+    }
+});
+</script>
+
+</body>
+</html>

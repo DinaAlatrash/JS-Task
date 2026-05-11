@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess Game</title>
+</head>
+<body>
+
+<h3>Guess a number between 1 and 10</h3>
+
+<input type="text" id="guess" placeholder="Enter your guess">
+<button id="checkBtn">Check</button>
+
+<p id="result"></p>
+
+<script>
+let randomNumber = Math.floor(Math.random() * 10) + 1;
+
+let guessInput = document.getElementById("guess");
+let checkBtn = document.getElementById("checkBtn");
+let result = document.getElementById("result");
+
+checkBtn.addEventListener("click", function() {
+
+    let userGuess = guessInput.value.trim();
+
+    if (userGuess === "") {
+        result.innerText = "Please enter a number";
+        return;
+    }
+
+    userGuess = Number(userGuess);
+
+    console.log("Random:", randomNumber);
+    console.log("User:", userGuess);
+
+    if (userGuess === randomNumber) {
+        result.innerText = "Correct!";
+    } 
+    else if (userGuess < randomNumber) {
+        result.innerText = "Too low";
+    } 
+    else {
+        result.innerText = "Too high";
+    }
+
+});
+</script>
+
+</body>
+</html>
